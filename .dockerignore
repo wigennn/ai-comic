@@ -1,0 +1,56 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# IDE
+.idea
+.vscode
+*.iml
+*.swp
+*.swo
+*~
+
+# 文档
+docs/
+README.md
+*.md
+
+# 构建产物
+target/
+dist/
+node_modules/
+*.jar
+*.war
+
+# 日志
+*.log
+logs/
+
+# 临时文件
+tmp/
+temp/
+*.tmp
+
+# 环境配置
+.env
+.env.local
+.env.*.local
+
+# 测试
+test/
+tests/
+__tests__/
+*.test.js
+*.test.ts
+*.spec.js
+*.spec.ts
+
+# 脚本
+*.sh
+start*.sh
+stop*.sh
+
+# 其他
+.DS_Store
+Thumbs.db

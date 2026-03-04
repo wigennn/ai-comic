@@ -1,0 +1,131 @@
+spring:
+  application:
+    name: ai-comic-backend
+  
+  datasource:
+    url: jdbc:mysql://localhost:3306/ai_comic?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+  
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: 
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+  # Mail Configuration
+  mail:
+    host: smtp.163.com
+    port: 465
+    username: ainovelgenerator@163.com
+    password: RArbTG9afUeAUHmn
+    protocol: smtps
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.ssl.enable: true
+      mail.smtp.socketFactory.class: javax.net.ssl.SSLSocketFactory
+      mail.smtp.socketFactory.fallback: false
+      mail.smtp.ssl.checkserveridentity: true
+      mail.smtp.from: ainovelgenerator@163.com
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# LangChain4j Configuration
+langchain4j:
+  open-ai:
+    chat-model:
+      api-key: ${OPENAI_API_KEY:your-api-key-here}
+      base-url: https://api.openai.com/v1
+      model-name: gpt-4
+      temperature: 0.7
+      timeout: 60s
+    image-model:
+      api-key: ${OPENAI_API_KEY:your-api-key-here}
+      base-url: https://api.openai.com/v1
+      model-name: dall-e-3
+      size: 1024x1024
+      quality: standard
+    embedding-model:
+      api-key: ${OPENAI_API_KEY:your-api-key-here}
+      base-url: https://api.openai.com/v1
+      model-name: text-embedding-3-small
+    speech-model:
+      api-key: ${OPENAI_API_KEY:your-api-key-here}
+      base-url: https://api.openai.com/v1
+      model-name: tts-1
+      voice: alloy
+
+# AI Service Configuration
+ai:
+  services:
+    text-to-image:
+      provider: openai
+      timeout: 120s
+      retry-count: 3
+    image-to-animation:
+      provider: leonardo
+      api-key: ${LEONARDO_API_KEY:your-api-key-here}
+      base-url: https://cloud.leonardo.ai/api/rest/v1
+      timeout: 300s
+    text-to-speech:
+      provider: openai
+      timeout: 60s
+    video-composition:
+      ffmpeg-path: /usr/local/bin/ffmpeg
+      output-format: mp4
+      fps: 24
+
+# File Storage
+file:
+  storage:
+    type: local
+    local:
+      path: ./uploads
+    oss:
+      endpoint: 
+      access-key-id: 
+      access-key-secret: 
+      bucket-name: 
+
+# Logging
+logging:
+  level:
+    com.ai.comic: DEBUG
+    org.springframework.web: INFO
+    org.hibernate: INFO
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:your-secret-key-change-in-production-use-long-random-string-at-least-256-bits}
+  expiration: 86400000 # 24小时，单位：毫秒
+
+
+
